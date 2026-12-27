@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tira Correio: tirar notificação fixa de correio de voz no Android (Vivo, Claro, TIM)</title>
-  <meta name="description" content="App Android open source e sem anúncios para esconder a notificação fixa de novo correio de voz da Vivo, Claro, TIM e Oi. Não precisa de root e não roda em segundo plano.">
+  <title>Tira Correio: como tirar notificação de correio de voz</title>
+  <meta name="description" content="App Android open source para tirar notificação de correio de voz da Vivo, Claro e TIM (Samsung, Motorola, Xiaomi) sem root, sem anúncios e sem rodar em segundo plano.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://comeraperuibe944.github.io/tira-correio-de-voz/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Tira Correio: tire a notificação de correio de voz no Android">
-  <meta property="og:description" content="App grátis, código aberto e sem anúncios para esconder a notificação fixa de correio de voz da Vivo, Claro e TIM. Sem root e sem rodar em segundo plano.">
+  <meta property="og:title" content="Tira Correio: como tirar notificação de correio de voz">
+  <meta property="og:description" content="App grátis, código aberto e sem anúncios para esconder a notificação fixa de correio de voz da Vivo, Claro e TIM no Android. Sem root e sem rodar em segundo plano.">
   <meta property="og:url" content="https://comeraperuibe944.github.io/tira-correio-de-voz/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Tira Correio: tire a notificação de correio de voz no Android">
-  <meta name="twitter:description" content="App open source para ocultar notificações fixas de correio de voz no Android sem root e sem anúncios.">
+  <meta property="og:image" content="https://comeraperuibe944.github.io/tira-correio-de-voz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tira Correio: app Android em português para tirar a notificação fixa de correio de voz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tira Correio: como tirar notificação de correio de voz">
+  <meta name="twitter:description" content="App open source para tirar notificações fixas de correio de voz da Vivo, Claro e TIM no Android sem root e sem anúncios.">
+  <meta name="twitter:image" content="https://comeraperuibe944.github.io/tira-correio-de-voz/og-image.png">
   <meta name="theme-color" content="#FAFAFA">
   <style>
     :root {
@@ -119,13 +125,14 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px 16px;
+      gap: 4px 12px;
       margin-bottom: 12px;
       font-size: 13px;
     }
     .verify-links a {
       color: #0F766E;
       text-decoration: none;
+      padding: 6px 4px;
     }
     .verify-links a:hover {
       text-decoration: underline;
@@ -134,24 +141,48 @@
       background-color: #F4F4F5;
       border: 1px solid #E4E4E7;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       font-size: 12px;
       color: #3F3F46;
-      word-break: break-all;
       text-align: left;
     }
+    .checksum-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
     .checksum-label {
-      display: block;
       font-weight: 600;
       color: #18181B;
-      margin-bottom: 2px;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
+    }
+    .btn-copy {
+      appearance: none;
+      border: 1px solid #D4D4D8;
+      background-color: #FFFFFF;
+      color: #18181B;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-copy:hover,
+    .btn-copy:focus-visible {
+      border-color: #0F766E;
+      color: #0F766E;
     }
     .checksum code {
+      display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11.5px;
+      word-break: break-all;
+      line-height: 1.45;
     }
     section {
       background-color: #FFFFFF;
@@ -354,18 +385,46 @@
           "softwareVersion": "1.0.0",
           "downloadUrl": "https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk",
           "url": "https://comeraperuibe944.github.io/tira-correio-de-voz/",
+          "image": "https://comeraperuibe944.github.io/tira-correio-de-voz/og-image.png",
           "codeRepository": "https://github.com/comeraperuibe944/tira-correio-de-voz",
           "author": {
             "@type": "Person",
             "name": "comeraperuibe944",
             "url": "https://github.com/comeraperuibe944"
           },
-          "description": "App Android open source para esconder a notificação fixa de correio de voz (Vivo, Claro, TIM e Oi) sem root, sem anúncios e sem rodar em segundo plano.",
+          "description": "App Android open source para tirar a notificação fixa de correio de voz (Vivo, Claro, TIM e Oi) em Samsung, Motorola, Xiaomi e outros Android sem root, sem anúncios e sem rodar em segundo plano.",
           "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "BRL"
           }
+        },
+        {
+          "@type": "HowTo",
+          "name": "Como tirar a notificação de correio de voz no Android com o Tira Correio",
+          "description": "Passo a passo para esconder o ícone fixo de novo correio de voz da Vivo, Claro, TIM e Oi sem root e sem ligar para o *555.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "name": "Baixar e instalar o APK",
+              "text": "Toque em Baixar APK (v1.0.0) e abra o arquivo baixado. Se o celular avisar sobre fonte desconhecida, autorize a instalação pelo navegador. Se o Google Play Protect mostrar um aviso, toque em Mais detalhes e depois em Instalar mesmo assim."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Liberar acesso a notificações",
+              "text": "Abra o Tira Correio e toque em Abrir acesso a notificações. No Samsung ou Android 13+, se a opção estiver cinza, toque em Abrir info do app (Android 13+), nos 3 pontos no canto superior direito e em Permitir configurações restritas."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Ocultar a notificação de correio de voz",
+              "text": "Localize a notificação de correio de voz no topo da lista e toque em Ocultar correio de voz ou na própria linha."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Fechar o aplicativo",
+              "text": "Feche o Tira Correio. O serviço para automaticamente e a notificação continua oculta mesmo após reiniciar o celular."
+            }
+          ]
         },
         {
           "@type": "FAQPage",
@@ -376,6 +435,22 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Sim. Ele lista qualquer notificação ativa ou fixa no Android, incluindo a de novo correio de voz da Vivo, Claro, TIM, Oi e operadoras virtuais, e coloca um botão direto no topo quando detecta uma notificação de correio de voz."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Funciona em Samsung Galaxy, Motorola e Xiaomi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. O app funciona em qualquer celular com Android 10 ou mais recente, incluindo Samsung Galaxy (One UI), Motorola, Xiaomi, Asus e Pixel. No Android 13 ou superior, pode ser necessário liberar configurações restritas nas informações do app antes de ativar o acesso a notificações."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Por que limpar dados do app Telefone não resolve?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Limpar cache ou dados do app Telefone só apaga o aviso por alguns instantes. Quando o celular conversa de novo com a operadora ou reinicia, o ícone de correio de voz volta. Já o Tira Correio usa o adiamento nativo do Android, que mantém a notificação escondida."
               }
             },
             {
@@ -396,6 +471,14 @@
             },
             {
               "@type": "Question",
+              "name": "Como cancelar a caixa postal de vez na operadora?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O Tira Correio esconde a notificação na hora sem precisar ligar para a operadora. Se você quiser desativar o serviço de caixa postal para nunca mais receber recados, precisa pedir direto para a operadora: na Vivo pelo app ou SMS para 5550 (Vivo Recado), na Claro e na TIM pelo app ou chat de atendimento."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "Dá para desfazer e ver a notificação de novo?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -404,10 +487,10 @@
             },
             {
               "@type": "Question",
-              "name": "É seguro instalar o APK?",
+              "name": "É seguro instalar o APK? E se o Google Play Protect avisar?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "O código fonte está aberto no GitHub sob licença GPL-3.0. O app não exibe anúncios, não coleta dados e nem pede permissão de acesso à internet."
+                "text": "O código fonte está aberto no GitHub sob licença GPL-3.0. O app não exibe anúncios, não coleta dados e não pede permissão de acesso à internet. O Google Play Protect costuma mostrar um aviso genérico para qualquer APK baixado fora da Play Store; se confiar no código público e no SHA-256 acima, basta tocar em Mais detalhes e Instalar mesmo assim."
               }
             }
           ]
@@ -431,7 +514,7 @@
         </div>
         <h1>Tira Correio</h1>
       </div>
-      <p class="subtitle">Esconda a notificação fixa de novo correio de voz da Vivo, Claro, TIM e outras operadoras no Android. Você abre uma vez, tira o ícone e fecha o app.</p>
+      <p class="subtitle">Tire a notificação fixa de novo correio de voz da Vivo, Claro, TIM e Oi no Android (Samsung, Motorola, Xiaomi). Você abre uma vez, esconde o ícone e fecha o app.</p>
     </header>
 
     <div class="download-card">
@@ -444,8 +527,11 @@
           <a href="https://github.com/comeraperuibe944/tira-correio-de-voz/blob/main/app/src/main/AndroidManifest.xml">Ver permissões</a>
         </div>
         <div class="checksum">
-          <span class="checksum-label">SHA-256 do APK (TiraCorreio-v1.0.0.apk)</span>
-          <code>87c3b842ceec5a924e1f94f8b482e802b7aa2b80632d1cd5ba027d1e64faf5f1</code>
+          <div class="checksum-header">
+            <span class="checksum-label">SHA-256 do APK (TiraCorreio-v1.0.0.apk)</span>
+            <button class="btn-copy" type="button" id="copy-sha256" data-hash="87c3b842ceec5a924e1f94f8b482e802b7aa2b80632d1cd5ba027d1e64faf5f1">Copiar</button>
+          </div>
+          <code id="sha256-value">87c3b842ceec5a924e1f94f8b482e802b7aa2b80632d1cd5ba027d1e64faf5f1</code>
         </div>
       </div>
     </div>
@@ -460,6 +546,12 @@
         <li>Não pede permissão de internet, então não envia dados para lugar nenhum.</li>
         <li>Compilado direto pelo GitHub Actions a partir do código público deste repositório.</li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Por que os métodos antigos não funcionam mais?</h2>
+      <p>Nos Androids mais novos (do Android 10 ao 15), a chave para desligar as notificações do app Telefone e do correio de voz costuma aparecer travada na Samsung (One UI), na Motorola e na Xiaomi. Quando a operadora manda um aviso de novo correio de voz, ele fica preso na barra de cima e não sai arrastando para o lado.</p>
+      <p>Muita gente tenta "Limpar dados do app Telefone", mas isso só apaga o ícone por alguns instantes. Assim que o celular se reconecta à rede da Vivo, Claro ou TIM ou reinicia, o aviso volta. O Tira Correio usa o adiamento nativo de notificações do Android, mantendo o aviso fora da tela sem mexer no sistema.</p>
     </section>
 
     <section>
@@ -516,6 +608,7 @@
       <h2>Como instalar no celular</h2>
       <ol>
         <li>Toque em "Baixar APK (v1.0.0)" acima e abra o arquivo baixado. Se o celular avisar sobre fonte desconhecida, autorize a instalação pelo navegador.</li>
+        <li>Se o Google Play Protect mostrar um aviso genérico de app fora da Play Store, toque em "Mais detalhes" e depois em "Instalar mesmo assim". O app é open source e não pede acesso à internet.</li>
         <li>Abra o Tira Correio e toque em "Abrir acesso a notificações" para liberar a permissão.</li>
         <li>Localize a notificação de correio de voz (ela aparece no topo) e toque no botão "Ocultar correio de voz" ou na própria linha.</li>
         <li>Pronto, pode fechar o app.</li>
@@ -532,6 +625,14 @@
         <p>Sim. Ele lista qualquer notificação ativa ou fixa no Android, incluindo a de novo correio de voz da Vivo, Claro, TIM, Oi e operadoras virtuais, e coloca um botão direto no topo quando detecta uma notificação de correio de voz.</p>
       </div>
       <div class="faq-item">
+        <h3>Funciona em Samsung Galaxy, Motorola e Xiaomi?</h3>
+        <p>Sim. O app funciona em qualquer celular com Android 10 ou mais recente, incluindo Samsung Galaxy (One UI), Motorola, Xiaomi, Asus e Pixel. No Android 13 ou superior, pode ser necessário liberar configurações restritas nas informações do app antes de ativar o acesso a notificações.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Por que limpar dados do app Telefone não resolve?</h3>
+        <p>Limpar cache ou dados do app Telefone só apaga o aviso por alguns instantes. Quando o celular conversa de novo com a operadora ou reinicia, o ícone de correio de voz volta. Já o Tira Correio usa o adiamento nativo do Android, que mantém a notificação escondida.</p>
+      </div>
+      <div class="faq-item">
         <h3>O app roda em segundo plano ou gasta bateria?</h3>
         <p>Não. O serviço de acesso a notificações é desligado assim que você sai do aplicativo. Você abre uma vez, esconde a notificação e fecha.</p>
       </div>
@@ -540,12 +641,16 @@
         <p>Não precisa de root, de computador nem de ligar para a caixa postal. O app usa a função nativa de adiar notificações do Android.</p>
       </div>
       <div class="faq-item">
+        <h3>Como cancelar a caixa postal de vez na operadora?</h3>
+        <p>O Tira Correio esconde a notificação na hora sem precisar ligar para a operadora. Se você quiser desativar o serviço de caixa postal para nunca mais receber recados, precisa pedir direto para a operadora: na Vivo pelo app ou SMS para 5550 (Vivo Recado), na Claro e na TIM pelo app ou chat de atendimento.</p>
+      </div>
+      <div class="faq-item">
         <h3>Dá para desfazer e ver a notificação de novo?</h3>
         <p>Sim. As notificações ocultadas continuam na lista do app marcadas como Oculta. Basta desmarcar para elas voltarem.</p>
       </div>
       <div class="faq-item">
-        <h3>É seguro instalar o APK?</h3>
-        <p>O código fonte está aberto no GitHub sob licença GPL-3.0. O app não exibe anúncios, não coleta dados e nem pede permissão de acesso à internet.</p>
+        <h3>É seguro instalar o APK? E se o Google Play Protect avisar?</h3>
+        <p>O código fonte está aberto no GitHub sob licença GPL-3.0. O app não exibe anúncios, não coleta dados e não pede permissão de acesso à internet. O Google Play Protect costuma mostrar um aviso genérico para qualquer APK baixado fora da Play Store; se confiar no código público e no SHA-256 acima, basta tocar em "Mais detalhes" e "Instalar mesmo assim".</p>
       </div>
     </section>
 
@@ -556,5 +661,36 @@
       </p>
     </footer>
   </main>
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-sha256');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var hash = btn.getAttribute('data-hash');
+        if (!hash) return;
+        function done() {
+          var original = btn.textContent;
+          btn.textContent = 'Copiado';
+          setTimeout(function () { btn.textContent = original; }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hash).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var area = document.createElement('textarea');
+          area.value = hash;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(area);
+          done();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

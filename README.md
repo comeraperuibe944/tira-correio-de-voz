@@ -14,7 +14,7 @@ Ou baixe o arquivo APK direto da última release:
 
 https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk
 
-Funciona em Android 10 ou mais recente (`minSdk 29`).
+Funciona em Android 10 ou mais recente (`minSdk 29`), incluindo Samsung Galaxy, Motorola e Xiaomi. O APK sai compilado direto pelo [GitHub Actions](https://github.com/comeraperuibe944/tira-correio-de-voz/actions/workflows/release.yml) com SHA-256 `87c3b842ceec5a924e1f94f8b482e802b7aa2b80632d1cd5ba027d1e64faf5f1`.
 
 ## O que o app faz (e o que não faz)
 
