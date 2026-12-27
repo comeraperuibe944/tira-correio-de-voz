@@ -1,0 +1,121 @@
+name: Release APK
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da release (ex: v1.0.0)"
+        required: true
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Compilar APK release
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Alinhar, assinar e verificar APK
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          BT_DIR=$(ls -d "$ANDROID_HOME"/build-tools/34.* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -z "$BT_DIR" ]; then
+            BT_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          fi
+
+          SRC_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="TiraCorreio-${TAG}-aligned.apk"
+          FINAL_APK="TiraCorreio-${TAG}.apk"
+          KEYSTORE="$RUNNER_TEMP/release.jks"
+
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASS" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+            ALIAS="${KEY_ALIAS:-tiracorreio}"
+            PASS="$KEYSTORE_PASS"
+          else
+            ALIAS="tiracorreio"
+            PASS=$(openssl rand -base64 18)
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE" \
+              -storepass "$PASS" \
+              -keypass "$PASS" \
+              -alias "$ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Tira Correio, O=comeraperuibe944, C=BR"
+          fi
+
+          "$BT_DIR/zipalign" -f -p 4 "$SRC_APK" "$ALIGNED_APK"
+          "$BT_DIR/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-pass "pass:$PASS" \
+            --key-pass "pass:$PASS" \
+            --ks-key-alias "$ALIAS" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$FINAL_APK" \
+            "$ALIGNED_APK"
+
+          rm -f "$ALIGNED_APK" "$KEYSTORE"
+          "$BT_DIR/apksigner" verify --verbose "$FINAL_APK"
+          SHA256=$(sha256sum "$FINAL_APK" | awk '{print $1}')
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "apk=$FINAL_APK" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar APK na release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.sign.outputs.tag }}"
+          APK="${{ steps.sign.outputs.apk }}"
+          SHA256="${{ steps.sign.outputs.sha256 }}"
+          NOTES=$(cat <<EOF
+          Primeira versão do Tira Correio.
+
+          App Android em português para esconder a notificação fixa de correio de voz (Vivo, Claro, TIM e Oi) sem root, sem anúncios e sem rodar em segundo plano.
+
+          O que tem nesta versão:
+          - Botão direto no topo quando o app detecta uma notificação de correio de voz.
+          - Filtro entre todas as notificações e só as fixas.
+          - Atalho para abrir as informações do app no Android 13+ e Samsung One UI (para liberar configurações restritas).
+          - Sem permissão de internet, sem anúncios e sem serviço rodando depois que você fecha o app.
+
+          Compatível com Android 10 ou mais recente.
+          SHA-256: ${SHA256}
+
+          Baseado em tjysdsg/notification_remover (licença GPL-3.0).
+          EOF
+          )
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$APK" --title "$TAG" --notes "$NOTES"
+          fi
