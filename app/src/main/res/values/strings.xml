@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Tira Correio</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_fixed">Só fixas</string>
+    <string name="voicemail_banner_title">Correio de voz encontrado</string>
+    <string name="voicemail_banner_subtitle">Toque no botão para ocultar essa notificação sem precisar ligar para a operadora.</string>
+    <string name="btn_hide_voicemail">Ocultar correio de voz</string>
+
+    <string name="badge_voicemail">Correio de voz</string>
+    <string name="badge_fixed">Fixa</string>
+    <string name="badge_hidden">Oculta</string>
+
+    <string name="notification_icon_content_desc">Ícone da notificação</string>
+    <string name="no_notifications_prompt">Nenhuma notificação encontrada agora.\nPuxe para baixo para atualizar.</string>
+    <string name="no_fixed_prompt">Nenhuma notificação fixa ou de correio de voz encontrada.\nToque em Todas para ver o resto.</string>
+
+    <string name="permission_title">Precisamos do acesso a notificações</string>
+    <string name="permission_explanation">O Android só deixa ocultar notificações fixas (como o correio de voz da Vivo, Claro ou TIM) com essa permissão ligada. O app não coleta dados e fecha o serviço assim que você sai dele.</string>
+    <string name="permission_restricted_hint">No Samsung ou Android 13+, se a opção aparecer bloqueada: toque em "Abrir info do app (Android 13+)", toque nos 3 pontos no canto superior direito e escolha "Permitir configurações restritas". Depois volte e ligue o acesso.</string>
+    <string name="btn_open_notification_access">Abrir acesso a notificações</string>
+    <string name="btn_open_app_info">Abrir info do app (Android 13+)</string>
+
+    <string name="toast_hidden">Notificação ocultada</string>
+    <string name="toast_restored">Notificação restaurada</string>
+    <string name="toast_voicemail_hidden">Notificação de correio de voz ocultada</string>
+</resources>

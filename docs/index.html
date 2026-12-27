@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tira Correio: tirar notificação fixa de correio de voz no Android (Vivo, Claro, TIM)</title>
+  <meta name="description" content="App Android open source e sem anúncios para esconder a notificação fixa de novo correio de voz da Vivo, Claro, TIM e Oi. Não precisa de root e não roda em segundo plano.">
+  <link rel="canonical" href="https://comeraperuibe944.github.io/tira-correio-de-voz/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Tira Correio: tire a notificação de correio de voz no Android">
+  <meta property="og:description" content="App grátis, código aberto e sem anúncios para esconder a notificação fixa de correio de voz da Vivo, Claro e TIM. Sem root e sem rodar em segundo plano.">
+  <meta property="og:url" content="https://comeraperuibe944.github.io/tira-correio-de-voz/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tira Correio: tire a notificação de correio de voz no Android">
+  <meta name="twitter:description" content="App open source para ocultar notificações fixas de correio de voz no Android sem root e sem anúncios.">
+  <meta name="theme-color" content="#FAFAFA">
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAFAFA;
+      color: #18181B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: #0F766E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      color: #52525B;
+      font-size: 17px;
+    }
+    .download-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 22px;
+      background-color: #0F766E;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+    .btn-download:hover,
+    .btn-download:focus-visible {
+      background-color: #115E59;
+    }
+    .meta {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: #52525B;
+      text-align: center;
+    }
+    .repo-link {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14px;
+      color: #0F766E;
+      text-decoration: none;
+    }
+    .repo-link:hover {
+      text-decoration: underline;
+    }
+    section {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background-color: #F4F4F5;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #27272A;
+    }
+    .faq-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #E4E4E7;
+    }
+    .faq-item:first-of-type {
+      padding-top: 2px;
+    }
+    .faq-item:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .faq-item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .faq-item p {
+      margin: 0;
+      color: #52525B;
+      font-size: 15px;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #52525B;
+      text-align: center;
+    }
+    footer a {
+      color: #0F766E;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tira Correio",
+          "operatingSystem": "Android 10 ou superior",
+          "applicationCategory": "UtilitiesApplication",
+          "inLanguage": "pt-BR",
+          "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "softwareVersion": "1.0.0",
+          "downloadUrl": "https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk",
+          "url": "https://comeraperuibe944.github.io/tira-correio-de-voz/",
+          "codeRepository": "https://github.com/comeraperuibe944/tira-correio-de-voz",
+          "description": "App Android open source para esconder a notificação fixa de correio de voz (Vivo, Claro, TIM e Oi) sem root, sem anúncios e sem rodar em segundo plano.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BRL"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Funciona para tirar a notificação de correio de voz da Vivo, Claro e TIM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. Ele lista qualquer notificação ativa ou fixa no Android, incluindo a de novo correio de voz da Vivo, Claro, TIM, Oi e operadoras virtuais, e coloca um botão direto no topo quando detecta uma notificação de correio de voz."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O app roda em segundo plano ou gasta bateria?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. O serviço de acesso a notificações é desligado assim que você sai do aplicativo. Você abre uma vez, esconde a notificação e fecha."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Precisa de root ou de ligar no *555?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não precisa de root, de computador nem de ligar para a caixa postal. O app usa a função nativa de adiar notificações do Android."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Dá para desfazer e ver a notificação de novo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. As notificações ocultadas continuam na lista do app marcadas como Oculta. Basta desmarcar para elas voltarem."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "É seguro instalar o APK?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O código fonte está aberto no GitHub sob licença GPL-3.0. O app não exibe anúncios, não coleta dados e nem pede permissão de acesso à internet."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="34" cy="54" r="11" stroke="#FFFFFF" stroke-width="6"/>
+            <circle cx="74" cy="54" r="11" stroke="#FFFFFF" stroke-width="6"/>
+            <line x1="34" y1="65" x2="74" y2="65" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <line x1="26" y1="26" x2="82" y2="82" stroke="#0F766E" stroke-width="9" stroke-linecap="round"/>
+            <line x1="26" y1="26" x2="82" y2="82" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1>Tira Correio</h1>
+      </div>
+      <p class="subtitle">Esconda a notificação fixa de novo correio de voz da Vivo, Claro, TIM e outras operadoras no Android. Você abre uma vez, tira o ícone e fecha o app.</p>
+    </header>
+
+    <div class="download-card">
+      <a class="btn-download" href="https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk">Baixar APK (v1.0.0)</a>
+      <p class="meta">Android 10 ou mais recente &middot; cerca de 2 MB &middot; Código aberto (GPL-3.0)</p>
+      <a class="repo-link" href="https://github.com/comeraperuibe944/tira-correio-de-voz">Ver código fonte e releases no GitHub</a>
+    </div>
+
+    <section>
+      <h2>O básico sobre o app</h2>
+      <ul>
+        <li>Sem anúncios e sem compras dentro do app.</li>
+        <li>Não roda em segundo plano. O serviço para quando você sai do Tira Correio.</li>
+        <li>Uso único: depois que você esconde a notificação, ela continua escondida mesmo se reiniciar o celular.</li>
+        <li>Não precisa de root nem de computador.</li>
+        <li>Não pede permissão de internet, então não envia dados para lugar nenhum.</li>
+        <li>Código aberto sob licença GPL-3.0, baseado no projeto tjysdsg/notification_remover.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Como instalar no celular</h2>
+      <ol>
+        <li>Toque em "Baixar APK (v1.0.0)" acima e abra o arquivo baixado. Se o celular avisar sobre fonte desconhecida, autorize a instalação pelo navegador.</li>
+        <li>Abra o Tira Correio e toque em "Abrir acesso a notificações" para liberar a permissão.</li>
+        <li>Localize a notificação de correio de voz (ela aparece no topo) e toque no botão "Ocultar correio de voz" ou na própria linha.</li>
+        <li>Pronto, pode fechar o app.</li>
+      </ol>
+      <p class="note">
+        <strong>Dica para Samsung e Android 13+:</strong> se a opção de ligar o acesso a notificações aparecer cinza por causa de "configuração restrita", volte ao app e toque em "Abrir info do app (Android 13+)". Na tela que abrir, toque nos 3 pontos no canto superior direito e escolha "Permitir configurações restritas". Depois volte e ative a permissão normalmente.
+      </p>
+    </section>
+
+    <section>
+      <h2>Perguntas comuns</h2>
+      <div class="faq-item">
+        <h3>Funciona para tirar a notificação de correio de voz da Vivo, Claro e TIM?</h3>
+        <p>Sim. Ele lista qualquer notificação ativa ou fixa no Android, incluindo a de novo correio de voz da Vivo, Claro, TIM, Oi e operadoras virtuais, e coloca um botão direto no topo quando detecta uma notificação de correio de voz.</p>
+      </div>
+      <div class="faq-item">
+        <h3>O app roda em segundo plano ou gasta bateria?</h3>
+        <p>Não. O serviço de acesso a notificações é desligado assim que você sai do aplicativo. Você abre uma vez, esconde a notificação e fecha.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Precisa de root ou de ligar no *555?</h3>
+        <p>Não precisa de root, de computador nem de ligar para a caixa postal. O app usa a função nativa de adiar notificações do Android.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Dá para desfazer e ver a notificação de novo?</h3>
+        <p>Sim. As notificações ocultadas continuam na lista do app marcadas como Oculta. Basta desmarcar para elas voltarem.</p>
+      </div>
+      <div class="faq-item">
+        <h3>É seguro instalar o APK?</h3>
+        <p>O código fonte está aberto no GitHub sob licença GPL-3.0. O app não exibe anúncios, não coleta dados e nem pede permissão de acesso à internet.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Código aberto no <a href="https://github.com/comeraperuibe944/tira-correio-de-voz">GitHub (comeraperuibe944/tira-correio-de-voz)</a>.
+        Baseado em <a href="https://github.com/tjysdsg/notification_remover">tjysdsg/notification_remover</a> (GPL-3.0).
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

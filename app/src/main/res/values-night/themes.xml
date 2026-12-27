@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.TiraCorreio" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2DD4BF</item>
+        <item name="colorOnPrimary">#042F2E</item>
+        <item name="colorSecondary">#14B8A6</item>
+        <item name="colorOnSecondary">#042F2E</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:statusBarColor">@color/surface_card_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

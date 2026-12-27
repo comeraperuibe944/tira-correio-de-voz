@@ -1,0 +1,27 @@
+# Tira Correio
+
+App Android de código aberto (GPL-3.0) em português brasileiro para ocultar notificações fixas no Android, especialmente a notificação persistente de "Novo correio de voz" de operadoras brasileiras como Vivo, Claro, TIM e Oi.
+
+## Links oficiais
+
+- Página de download: https://comeraperuibe944.github.io/tira-correio-de-voz/
+- Download direto do APK (v1.0.0): https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk
+- Repositório no GitHub: https://github.com/comeraperuibe944/tira-correio-de-voz
+
+## Como funciona
+
+O Android não permite dispensar notificações fixas (`ongoing` ou não dispensáveis) arrastando para o lado. O Tira Correio usa `NotificationListenerService.snoozeNotification` com prazo de 100 anos para esconder a notificação sem precisar de root e sem ligar para o `*555`. O adiamento persiste após reiniciar o celular até o usuário restaurar a notificação no app ou a operadora recriar uma nova notificação.
+
+## Características e privacidade
+
+- Compatibilidade: Android 10 ou superior (`minSdk 29`, `targetSdk 34`).
+- Sem anúncios e gratuito.
+- Sem permissão de internet no `AndroidManifest.xml` (sem coleta de dados ou telemetria).
+- Não roda em segundo plano: o serviço é encerrado ao sair do app (`unbindService` + `stopService` no `onStop()` e `stopWithTask="true"`).
+- Não exige root nem ADB.
+- Detecção automática de notificações de correio de voz e filtro "Só fixas".
+- Botão direto para abrir as informações do aplicativo no Android 13+ / Samsung One UI, ajudando a liberar "Permitir configurações restritas".
+
+## Licença e origem
+
+Fork modificado e traduzido para português brasileiro de https://github.com/tjysdsg/notification_remover sob licença GNU GPL-3.0.

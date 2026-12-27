@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0F766E</color>
+    <color name="primary_dark">#115E59</color>
+    <color name="surface_tint">#F0FDFA</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_card_dark">#18181B</color>
+    <color name="background_light">#FAFAFA</color>
+    <color name="background_dark">#09090B</color>
+    <color name="text_primary">#18181B</color>
+    <color name="text_secondary">#52525B</color>
+    <color name="text_primary_dark">#F4F4F5</color>
+    <color name="text_secondary_dark">#A1A1AA</color>
+    <color name="border_light">#E4E4E7</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="badge_voicemail_bg">#FEF3C7</color>
+    <color name="badge_voicemail_text">#92400E</color>
+    <color name="badge_fixed_bg">#E0F2FE</color>
+    <color name="badge_fixed_text">#075985</color>
+    <color name="badge_hidden_bg">#F4F4F5</color>
+    <color name="badge_hidden_text">#52525B</color>
+
+    <color name="banner_bg">#CCFBF1</color>
+    <color name="banner_text">#134E4A</color>
+    <color name="hint_bg">#F4F4F5</color>
+</resources>
