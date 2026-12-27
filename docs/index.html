@@ -110,6 +110,49 @@
     .repo-link:hover {
       text-decoration: underline;
     }
+    .verify-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #E4E4E7;
+    }
+    .verify-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .verify-links a {
+      color: #0F766E;
+      text-decoration: none;
+    }
+    .verify-links a:hover {
+      text-decoration: underline;
+    }
+    .checksum {
+      background-color: #F4F4F5;
+      border: 1px solid #E4E4E7;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #3F3F46;
+      word-break: break-all;
+      text-align: left;
+    }
+    .checksum-label {
+      display: block;
+      font-weight: 600;
+      color: #18181B;
+      margin-bottom: 2px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .checksum code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+    }
     section {
       background-color: #FFFFFF;
       border: 1px solid #E4E4E7;
@@ -123,6 +166,12 @@
       line-height: 1.3;
       font-weight: 600;
     }
+    p {
+      margin: 0 0 10px;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
     ul, ol {
       margin: 0;
       padding-left: 20px;
@@ -133,6 +182,13 @@
     li:last-child {
       margin-bottom: 0;
     }
+    a.inline-link {
+      color: #0F766E;
+      text-decoration: none;
+    }
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
     .note {
       margin-top: 14px;
       padding: 12px 14px;
@@ -140,6 +196,114 @@
       border-radius: 8px;
       font-size: 14px;
       color: #27272A;
+    }
+    .author-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .author-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid #E4E4E7;
+      background-color: #F4F4F5;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .author-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #18181B;
+    }
+    .author-name a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .author-name a:hover {
+      color: #0F766E;
+      text-decoration: underline;
+    }
+    .author-meta {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #52525B;
+    }
+    .author-bio {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: #27272A;
+    }
+    .author-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background-color: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-value {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: #18181B;
+      line-height: 1.2;
+    }
+    .stat-label {
+      display: block;
+      font-size: 12px;
+      color: #52525B;
+      margin-top: 2px;
+    }
+    .author-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: #F4F4F5;
+      border: 1px solid #E4E4E7;
+      font-size: 12.5px;
+      color: #27272A;
+      text-decoration: none;
+    }
+    a.pill:hover {
+      border-color: #0F766E;
+      color: #0F766E;
+      background-color: #F0FDFA;
+    }
+    .btn-profile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid #0F766E;
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-profile:hover,
+    .btn-profile:focus-visible {
+      background-color: #0F766E;
+      color: #FFFFFF;
     }
     .faq-item {
       padding: 12px 0;
@@ -191,6 +355,11 @@
           "downloadUrl": "https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk",
           "url": "https://comeraperuibe944.github.io/tira-correio-de-voz/",
           "codeRepository": "https://github.com/comeraperuibe944/tira-correio-de-voz",
+          "author": {
+            "@type": "Person",
+            "name": "comeraperuibe944",
+            "url": "https://github.com/comeraperuibe944"
+          },
           "description": "App Android open source para esconder a notificação fixa de correio de voz (Vivo, Claro, TIM e Oi) sem root, sem anúncios e sem rodar em segundo plano.",
           "offers": {
             "@type": "Offer",
@@ -267,8 +436,18 @@
 
     <div class="download-card">
       <a class="btn-download" href="https://github.com/comeraperuibe944/tira-correio-de-voz/releases/latest/download/TiraCorreio-v1.0.0.apk">Baixar APK (v1.0.0)</a>
-      <p class="meta">Android 10 ou mais recente &middot; cerca de 2 MB &middot; Código aberto (GPL-3.0)</p>
-      <a class="repo-link" href="https://github.com/comeraperuibe944/tira-correio-de-voz">Ver código fonte e releases no GitHub</a>
+      <p class="meta">Android 10 ou mais recente &middot; 2,3 MB &middot; Código aberto (GPL-3.0)</p>
+      <div class="verify-box">
+        <div class="verify-links">
+          <a href="https://github.com/comeraperuibe944/tira-correio-de-voz">Código fonte no GitHub</a>
+          <a href="https://github.com/comeraperuibe944/tira-correio-de-voz/actions/workflows/release.yml">Build no GitHub Actions</a>
+          <a href="https://github.com/comeraperuibe944/tira-correio-de-voz/blob/main/app/src/main/AndroidManifest.xml">Ver permissões</a>
+        </div>
+        <div class="checksum">
+          <span class="checksum-label">SHA-256 do APK (TiraCorreio-v1.0.0.apk)</span>
+          <code>87c3b842ceec5a924e1f94f8b482e802b7aa2b80632d1cd5ba027d1e64faf5f1</code>
+        </div>
+      </div>
     </div>
 
     <section>
@@ -279,8 +458,58 @@
         <li>Uso único: depois que você esconde a notificação, ela continua escondida mesmo se reiniciar o celular.</li>
         <li>Não precisa de root nem de computador.</li>
         <li>Não pede permissão de internet, então não envia dados para lugar nenhum.</li>
-        <li>Código aberto sob licença GPL-3.0, baseado no projeto tjysdsg/notification_remover.</li>
+        <li>Compilado direto pelo GitHub Actions a partir do código público deste repositório.</li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Origem do projeto e o que mudou</h2>
+      <p>A ideia original veio do projeto open source <a class="inline-link" href="https://github.com/tjysdsg/notification_remover">tjysdsg/notification_remover</a>, que descobriu o truque de adiar notificações fixas pelo próprio Android sob licença GPL-3.0.</p>
+      <p>Em vez de deixar apenas um fork em inglês, publiquei uma versão separada pensada para quem usa celular no Brasil. O repositório original não traz APK pronto na aba de releases, o que obriga quem só quer tirar o ícone do correio de voz a compilar o código no computador. Aqui a release já sai pronta para instalar e conferida pelo SHA-256.</p>
+      <ul>
+        <li>Interface inteira em português do Brasil, focada no correio de voz da Vivo, Claro, TIM e Oi.</li>
+        <li>Botão direto no topo quando o app detecta uma notificação de correio de voz e filtro "Só fixas".</li>
+        <li>Atalho para abrir as informações do app no Android 13+ e Samsung One UI, facilitando liberar configurações restritas.</li>
+        <li>APK pronto e assinado na aba Releases, com build público no GitHub Actions.</li>
+        <li>Remoção da permissão <code>POST_NOTIFICATIONS</code> que não era usada e correção do estado de conexão do serviço.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sobre o autor</h2>
+      <div class="author-header">
+        <img class="author-avatar" src="https://avatars.githubusercontent.com/u/63610807?v=4" alt="Foto do perfil GitHub de comeraperuibe944" loading="lazy" width="60" height="60">
+        <div>
+          <p class="author-name"><a href="https://github.com/comeraperuibe944">@comeraperuibe944</a></p>
+          <p class="author-meta">Brasil &middot; no GitHub desde 2020</p>
+        </div>
+      </div>
+      <p class="author-bio">Desenvolvedor Full Stack | ADS IFSP | Python, JavaScript, C++</p>
+      <div class="author-stats">
+        <div class="stat-box">
+          <span class="stat-value">49</span>
+          <span class="stat-label">repositórios</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">6</span>
+          <span class="stat-label">seguidores</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">14</span>
+          <span class="stat-label">estrelas</span>
+        </div>
+      </div>
+      <div class="author-highlights">
+        <a class="pill" href="https://github.com/comeraperuibe944/JDWebcam">JDWebcam (12 estrelas)</a>
+        <a class="pill" href="https://github.com/comeraperuibe944/StickController">StickController (2 estrelas)</a>
+        <span class="pill">Código aberto no GitHub</span>
+      </div>
+      <a class="btn-profile" href="https://github.com/comeraperuibe944">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+        Ver perfil no GitHub
+      </a>
     </section>
 
     <section>
